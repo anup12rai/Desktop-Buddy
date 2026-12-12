@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: meek-control
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false            # you type this in the Render dashboard
+      - key: DEVICE_TOKEN
+        generateValue: true    # copy this value into firmware/include/config.h
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.4
+    # Optional (paid plans): keep saved settings across restarts.
+    # disk:
+    #   name: meek-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # ...and add an env var DATA_DIR=/var/data

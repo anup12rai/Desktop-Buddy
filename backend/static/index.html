@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEEK control</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <section id="login" class="login hidden">
+    <form id="loginForm" class="panel" autocomplete="on">
+      <h1>MEEK control</h1>
+      <p class="muted">Sign in to manage your ESP32-S3 chatbot.</p>
+      <label for="adminPw">Admin password</label>
+      <input id="adminPw" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary">Sign in</button>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="app" class="hidden">
+    <header class="top">
+      <h1>MEEK control</h1>
+      <button id="logout" class="ghost" type="button">Sign out</button>
+    </header>
+
+    <section aria-label="Device status">
+      <ol class="chain">
+        <li class="node idle" id="n-device"><span class="dot"></span><div><h2>Device</h2><strong class="val">Unknown</strong><span class="sub"></span></div></li>
+        <li class="node idle" id="n-wifi"><span class="dot"></span><div><h2>Wi-Fi</h2><strong class="val">Unknown</strong><span class="sub"></span></div></li>
+        <li class="node idle" id="n-key"><span class="dot"></span><div><h2>API key</h2><strong class="val">Unknown</strong><span class="sub"></span></div></li>
+        <li class="node idle" id="n-bot"><span class="dot"></span><div><h2>Chatbot</h2><strong class="val">Stopped</strong><span class="sub"></span></div></li>
+      </ol>
+      <p id="deviceError" class="banner hidden" role="status"></p>
+      <p id="updateLine" class="update idle"><span class="pill">No updates</span><span class="text">No changes sent yet.</span></p>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>Update credentials</h2>
+        <p class="muted">Leave a field empty to keep its current value. The device applies changes within a few seconds and goes back to the old Wi-Fi if the new one fails.</p>
+        <form id="cfgForm" autocomplete="off">
+          <label for="ssid">Wi-Fi name (SSID)</label>
+          <input id="ssid" maxlength="32" autocomplete="off" spellcheck="false">
+          <label for="password">Wi-Fi password</label>
+          <input id="password" type="password" maxlength="63" autocomplete="new-password">
+          <label class="check"><input id="open" type="checkbox"> This network is open (no password)</label>
+          <label for="apikey">AI API key</label>
+          <input id="apikey" type="password" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Stored on the server, never shown again">
+          <button type="submit" class="primary" id="saveBtn">Send to device</button>
+          <p id="cfgMsg" class="msg" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel chat">
+        <h2>Chat with the bot</h2>
+        <div id="chatLog" class="log" aria-live="polite"></div>
+        <form id="chatForm" class="row" autocomplete="off">
+          <input id="chatText" maxlength="1000" placeholder="Ask something" aria-label="Message">
+          <button type="submit" class="primary" id="sendBtn">Send</button>
+        </form>
+        <p id="chatMsg" class="msg" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
